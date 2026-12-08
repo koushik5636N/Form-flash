@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FormFlash Extension</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="ff-shell">
+      <header class="ff-header">
+        <div class="ff-brand">
+          <div class="ff-logo">⚡</div>
+          <div>
+            <h1>FormFlash</h1>
+            <p id="ff-field-count">0 / 12 fields saved</p>
+          </div>
+        </div>
+        <button id="ff-autofill-now" type="button" class="ff-btn ff-btn-primary">
+          Auto-Fill Current Form
+        </button>
+      </header>
+
+      <section class="ff-toggles">
+        <label class="ff-toggle-row">
+          <span>
+            <strong>Auto-Fill on Form Open</strong>
+            <small>Start filling automatically when opening a Google Form</small>
+          </span>
+          <input id="toggle-autofill-open" type="checkbox" />
+        </label>
+        <label class="ff-toggle-row">
+          <span>
+            <strong>Auto-Screenshot on Submit</strong>
+            <small>Capture confirmation screen &amp; save to Proofs / Downloads</small>
+          </span>
+          <input id="toggle-auto-proof" type="checkbox" />
+        </label>
+        <label class="ff-toggle-row">
+          <span>
+            <strong>Save Screenshot File to Device</strong>
+            <small>Download PNG to FormFlash-Proofs folder automatically</small>
+          </span>
+          <input id="toggle-download-proof" type="checkbox" />
+        </label>
+      </section>
+
+      <nav class="ff-tabs" aria-label="Extension tabs">
+        <button type="button" class="ff-tab is-active" data-tab="vault">
+          Profile Vault
+        </button>
+        <button type="button" class="ff-tab" data-tab="proofs">
+          Proofs (<span id="ff-proof-count">0</span>)
+        </button>
+      </nav>
+
+      <main id="tab-vault" class="ff-panel">
+        <div class="ff-actions-bar">
+          <button id="ff-export-json" type="button" class="ff-btn ff-btn-secondary">
+            Export JSON
+          </button>
+          <button id="ff-import-json" type="button" class="ff-btn ff-btn-secondary">
+            Import JSON
+          </button>
+          <input id="ff-import-file" type="file" accept="application/json,.json" hidden />
+        </div>
+
+        <section class="ff-group">
+          <h2>Core Applicant Details</h2>
+          <div id="ff-core-fields" class="ff-grid"></div>
+        </section>
+
+        <section class="ff-group">
+          <h2>Academic &amp; Portfolio (Optional)</h2>
+          <div id="ff-optional-fields" class="ff-grid"></div>
+        </section>
+
+        <section class="ff-group">
+          <div class="ff-group-head">
+            <h2>Role-Specific Resume Links</h2>
+            <button id="ff-add-role-resume" type="button" class="ff-btn ff-btn-mini">
+              + Add Role
+            </button>
+          </div>
+          <p class="ff-hint">
+            If more than 1 role resume is listed, FormFlash asks which one to use on the form.
+          </p>
+          <div id="ff-role-resumes" class="ff-stack"></div>
+        </section>
+
+        <section class="ff-group">
+          <div class="ff-group-head">
+            <h2>Custom Key-Value Fields</h2>
+            <button id="ff-add-custom" type="button" class="ff-btn ff-btn-mini">
+              + Add Field
+            </button>
+          </div>
+          <div id="ff-custom-fields" class="ff-stack"></div>
+        </section>
+      </main>
+
+      <section id="tab-proofs" class="ff-panel is-hidden">
+        <div id="ff-proofs-list" class="ff-stack"></div>
+      </section>
+
+      <div id="ff-status" class="ff-status" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="../shared/matcher.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

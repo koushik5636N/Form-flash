@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "FormFlash — 1-Click Google Form Auto-Filler",
+  "version": "1.0.0",
+  "description": "Auto-fill Google Forms in 1 click (or automatically on form open), pick role resumes, and capture submission proof screenshots.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://docs.google.com/forms/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "FormFlash Auto-Filler",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://docs.google.com/forms/*"
+      ],
+      "js": [
+        "shared/matcher.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "formflash@local.extension",
+      "strict_min_version": "121.0"
+    }
+  }
+}

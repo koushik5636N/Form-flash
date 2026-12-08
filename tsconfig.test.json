@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "rootDir": ".",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    },
+    "outDir": ".test-dist"
+  },
+  "include": [
+    "src/types/profile.ts",
+    "src/lib/matcher.ts",
+    "src/lib/prefillParser.ts",
+    "src/lib/shareTarget.ts",
+    "tests/**/*.ts"
+  ]
+}
